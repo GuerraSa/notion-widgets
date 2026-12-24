@@ -9,8 +9,8 @@ Phases in order. Build only what the current phase needs. Tick an item when it's
 
 ## Phase 0 — Set up (2026-12-24)
 - [x] `scripts/checks.sh` runs the project's checks; `EMPTY_OK=0`
-- [ ] The `adopt-template` branch merged to `main`
-- [ ] The ruleset on `main`: pull requests only (`scripts/setup-github.sh`, DECISIONS #2)
+- [x] The `adopt-template` branch merged to `main`
+- [x] The ruleset on `main`: pull requests only (`scripts/setup-github.sh`, DECISIONS #2)
 
 **Done when:** `main` has the template files and takes changes only through a pull request.
 
