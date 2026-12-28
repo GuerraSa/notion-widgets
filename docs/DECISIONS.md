@@ -64,3 +64,8 @@ At zero the timer's text becomes "Done!" (a comment in `pomodoro.html` records t
 `weather.html` calls Open-Meteo's public address with a place written in the file.
 *Why:* not written down; probably because it needs no key, so nothing secret sits in a public page.
 *Trade-off:* another place means editing the file, and the widget shows "Weather unavailable" when that service can't be reached.
+
+**#13 — Widget tests use Node's built-in test runner and a small hand-written stand-in page** (2026-12-28)
+`tests/widgets.test.js` runs each page's own script with a stand-in page, clock and weather answer; `scripts/checks.sh` calls it. The duplicate Pomodoro script went in the same change, and with it the comment #11 mentions.
+*Why:* nothing to install, and the widgets stay single files (#10).
+*Trade-off:* the tests don't check the look or real browser behaviour, and the stand-in must grow if a widget uses more of the browser.

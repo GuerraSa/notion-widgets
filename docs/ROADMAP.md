@@ -15,7 +15,9 @@ Phases in order. Build only what the current phase needs. Tick an item when it's
 **Done when:** `main` has the template files and takes changes only through a pull request.
 
 ## Phase 1 — Tests that run the widgets
-- [ ] A test file that runs each page's script in Node with a stand-in page, clock and weather answer, called from `scripts/checks.sh`
-- [ ] Tests for what works today: the date text, the timer's Start, Pause, Reset and end, the weather text for each group of codes, and "Weather unavailable" when the request fails
+- [x] A test file that runs each page's script in Node with a stand-in page, clock and weather answer, called from `scripts/checks.sh`
+  - 2026-12-28, DECISIONS #13
+- [x] Tests for what works today: the date text, the timer's Start, Pause, Reset and end, the weather text for each group of codes, and "Weather unavailable" when the request fails
+  - 2026-12-28, DECISIONS #13
 
-**Done when:** `scripts/checks.sh` fails if one of those behaviours is broken on purpose. Today it only proves that each script parses.
+**Done when:** `scripts/checks.sh` fails if one of those behaviours is broken on purpose.
