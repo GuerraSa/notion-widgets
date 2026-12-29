@@ -64,12 +64,7 @@ elif [ -f settings.gradle.kts ] || [ -f settings.gradle ]; then
 fi
 
 # Anything else goes here, as: run <name> <command...>
-# No tests yet: this only proves each page's inline scripts parse.
-inline_js='const fs = require("fs"), vm = require("vm"), html = fs.readFileSync(process.argv[1], "utf8");
-  const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
-  if (!scripts.length) throw new Error("no inline script found");
-  for (const s of scripts) new vm.Script(s[1], { filename: process.argv[1] });'
-for f in *.html; do run "syntax-$f" node -e "$inline_js" "$f"; done
+run test node --test tests/widgets.test.js
 
 if [ "$ran" -eq 0 ]; then
   if [ "$EMPTY_OK" = 1 ]; then

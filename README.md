@@ -26,4 +26,5 @@ There are no settings or keys. To change something, edit the file:
 - `AGENTS.md`: the rules for AI agents working here (`CLAUDE.md` points to it).
 - `docs/`: what the project is (`PRODUCT.md`), the plan (`ROADMAP.md`), past choices (`DECISIONS.md`), and where things stand (`chats/NEXT.md`).
 - `TODO.md`: small open tasks, most important first.
+- `tests/`: runs the widgets with a stand-in page, clock and weather answer.
 - `scripts/checks.sh`: runs every check. It needs Node.
