@@ -1,6 +1,6 @@
 # Start here
 
-Last updated: 2026-12-28. **Where we are:** the three widgets are built, and `scripts/checks.sh` now runs them (DECISIONS #13). Their only change since 2026-02-28: the Pomodoro page lost its duplicate script. The project template was added on 2026-12-24.
+Last updated: 2026-12-29. **Where we are:** the three widgets are built, and `scripts/checks.sh` now runs them (DECISIONS #13). Their only change since 2026-02-28: the Pomodoro page lost its duplicate script. The project template was added on 2026-12-24.
 
 **Next:**
 
