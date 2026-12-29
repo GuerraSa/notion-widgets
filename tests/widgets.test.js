@@ -56,16 +56,22 @@ async function load(page, { now = 0, fetch = noAnswer } = {}) {
   if (!scripts.length) throw new Error(`no inline script found in ${page}`);
 
   // Every tag that has attributes, with its starting text.
-  const elements = [...html.matchAll(/<\w+((?:\s+[\w-]+="[^"]*")+)\s*>([^<]*)/g)].map(([, attributes, text]) => ({
+  const elements = [...html.matchAll(/<\w+((?:\s+[\w-]+="[^"]*")+)\s*>([^<]*)/g)].map(({ index, 1: attributes, 2: text }) => ({
+    index,
     id: attributes.match(/\sid="([^"]*)"/)?.[1],
     onclick: attributes.match(/\sonclick="([^"]*)"/)?.[1],
     innerText: text.trim(),
   }));
-  const getElementById = (id) => elements.find((e) => e.id === id) ?? null;
+  let readUpTo = 0; // a script that runs while the page loads sees only the elements above it
+  const getElementById = (id) => elements.find((e) => e.id === id && e.index < readUpTo) ?? null;
 
   const { advance, ...clock } = fakeClock(now);
   const context = vm.createContext({ document: { getElementById }, fetch, ...clock });
-  for (const [, code] of scripts) vm.runInContext(code, context, { filename: page });
+  for (const { index, 1: code } of scripts) {
+    readUpTo = index;
+    vm.runInContext(code, context, { filename: page });
+  }
+  readUpTo = html.length;
   await new Promise((resolve) => setImmediate(resolve)); // lets the weather answer arrive
 
   return {
@@ -162,6 +168,23 @@ for (const { word, icon, codes } of weather) {
     }
   });
 }
+
+test("weather: asks the weather service for the temperature and the code, again every 30 minutes", async () => {
+  const addresses = [];
+  let temperature = 7;
+  const fetch = async (address) => {
+    addresses.push(new URL(address));
+    return { json: async () => ({ current: { temperature_2m: temperature, weather_code: 0 } }) };
+  };
+  const page = await load("weather.html", { fetch });
+  assert.equal(addresses[0].host, "api.open-meteo.com");
+  assert.equal(addresses[0].searchParams.get("current"), "temperature_2m,weather_code");
+  temperature = 9;
+  page.advance(30 * 60_000);
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(addresses.length, 2);
+  assert.equal(page.text("temp"), "9°C");
+});
 
 test('weather: a failed request shows "Weather unavailable"', async () => {
   const page = await load("weather.html", { fetch: () => Promise.reject(new Error("offline")) });
