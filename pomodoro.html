@@ -67,7 +67,9 @@
   </div>
 
   <script>
-    let timeLeft = 1500; 
+    const durationMs = 25 * 60_000;
+    let remainingMs = durationMs;
+    let deadline;
     let timerInterval;
     let isRunning = false;
 
@@ -75,39 +77,44 @@
     const startBtn = document.getElementById("startBtn");
 
     function updateDisplay() {
+      if (remainingMs <= 0) {
+        stopTimer();
+        timerDisplay.innerText = "Done!";
+        return;
+      }
+      const timeLeft = Math.ceil(remainingMs / 1000);
       const minutes = Math.floor(timeLeft / 60);
       const seconds = timeLeft % 60;
       timerDisplay.innerText = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
     }
 
+    function stopTimer() {
+      clearInterval(timerInterval);
+      startBtn.innerText = "Start";
+      isRunning = false;
+    }
+
+    function tick() {
+      remainingMs = deadline - Date.now();
+      updateDisplay();
+    }
+
     function toggleTimer() {
       if (isRunning) {
-        clearInterval(timerInterval);
-        startBtn.innerText = "Start";
-        isRunning = false;
+        stopTimer();
+        tick();
       } else {
-        timerInterval = setInterval(() => {
-          if (timeLeft > 0) {
-            timeLeft--;
-            updateDisplay();
-          } else {
-            clearInterval(timerInterval);
-            startBtn.innerText = "Start";
-            isRunning = false;
-            timerDisplay.innerText = "Done!"; 
-          }
-        }, 1000);
+        deadline = Date.now() + remainingMs;
+        timerInterval = setInterval(tick, 1000);
         startBtn.innerText = "Pause";
         isRunning = true;
       }
     }
 
     function resetTimer() {
-      clearInterval(timerInterval);
-      timeLeft = 1500; 
+      stopTimer();
+      remainingMs = durationMs;
       updateDisplay();
-      startBtn.innerText = "Start";
-      isRunning = false;
     }
 
     updateDisplay();
