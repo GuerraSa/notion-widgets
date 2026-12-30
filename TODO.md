@@ -10,7 +10,7 @@ Small open items: bugs and requests that aren't in a phase of `docs/ROADMAP.md` 
   Where: pomodoro.html:89. Each `setInterval` tick takes one second off, however late it comes. Browsers slow the timers of a hidden tab, so the countdown can finish late. With a fake timer, 10 ticks always take off 10 seconds, whatever time has passed; the slowdown itself was not reproduced in a browser.
   Done when: the time left comes from an end time (`Date.now()`), Pause keeps the time left, and a run with a fake clock where 60 seconds pass between two ticks takes off 60 seconds.
 
-- [ ] Let Start begin a new Pomodoro after "Done!"
+- [x] Let Start begin a new Pomodoro after "Done!"
   Where: pomodoro.html, `toggleTimer()`. After "Done!" there is no time left, so Start needs a Reset first.
   Done when: pressing Start after "Done!" counts down from 25:00.
 

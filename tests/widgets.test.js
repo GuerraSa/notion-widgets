@@ -128,6 +128,18 @@ test("pomodoro: Start counts down from 25:00", async () => {
   assert.equal(page.text("startBtn"), "Pause");
 });
 
+test("pomodoro: Start restarts after Done! even when the last tick is late", async () => {
+  const page = await load("pomodoro.html");
+  page.click("Start");
+  page.delay(25 * 60_000 + 500);
+  assert.equal(page.text("timer"), "Done!");
+
+  page.click("Start");
+  assert.equal(page.text("timer"), "25:00");
+  page.advance(1_000);
+  assert.equal(page.text("timer"), "24:59");
+});
+
 test("pomodoro: a tick delayed by a minute accounts for the whole minute", async () => {
   const page = await load("pomodoro.html");
   page.click("Start");
