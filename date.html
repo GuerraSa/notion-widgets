@@ -53,6 +53,7 @@
       document.getElementById("month-year").innerText = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
     }
     updateDate();
+    setInterval(updateDate, 60000);
   </script>
 
 </body>

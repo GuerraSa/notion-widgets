@@ -18,7 +18,7 @@ All three have a transparent background and follow the browser's light or dark m
 There are no settings or keys. To change something, edit the file:
 
 - **Weather place:** the `latitude` and `longitude` in the address in `weather.html`, and the place name in the text below it. The data comes from [Open-Meteo](https://open-meteo.com/).
-- **Timer length:** `1500` (seconds) in `pomodoro.html`.
+- **Timer length:** the `25` (minutes) in `durationMs` in `pomodoro.html`. Also change the starting `25:00` text in the timer element only if you want the HTML to match before the script runs.
 - **Date language:** `en-US` in `date.html`.
 
 ## How this repo works

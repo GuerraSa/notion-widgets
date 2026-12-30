@@ -1,10 +1,10 @@
 # Start here
 
-Last updated: 2026-12-29. **Where we are:** the three widgets are built, and `scripts/checks.sh` now runs them (DECISIONS #13). Their only change since 2026-02-28: the Pomodoro page lost its duplicate script. The project template was added on 2026-12-24.
+Last updated: 2026-12-29. **Where we are:** Pomodoro now follows the clock, preserves partial seconds on pause and shows "Done!" on the first tick at or after the deadline. The date widget checks for midnight every minute.
 
 **Next:**
 
-1. The first item in `TODO.md`: the date widget keeps yesterday's date in a page left open.
+1. After the date and timer fixes land, let Start begin a new Pomodoro after "Done!".
 
 How we got here, newest first: `docs/chats/history.md`, and each chat's report in `docs/chats/`.
 
