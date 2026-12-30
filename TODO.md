@@ -14,7 +14,7 @@ Small open items: bugs and requests that aren't in a phase of `docs/ROADMAP.md` 
   Where: pomodoro.html, `toggleTimer()`. After "Done!" there is no time left, so Start needs a Reset first.
   Done when: pressing Start after "Done!" counts down from 25:00.
 
-- [ ] Show snow showers as snow in the weather widget
+- [x] Show snow showers as snow in the weather widget
   Where: weather.html:77-82. Codes 85 and 86 (snow showers) match no line, so the widget says "Clear" with a sun. Reproduced by running the script with those codes.
   Done when: 85 and 86 show "Snow", and the other codes show what they did before.
 

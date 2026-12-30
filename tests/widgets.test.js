@@ -199,14 +199,13 @@ test("pomodoro: the first tick past the deadline finishes the timer", async () =
   assert.equal(page.text("startBtn"), "Start");
 });
 
-// 85 and 86 (snow showers) are left out: they wrongly show "Clear" today, see TODO.md.
 // Each icon ends with \uFE0F, an invisible character that asks for the colour version.
 const weather = [
   { word: "Clear", icon: "\u2600\uFE0F", codes: [0] },
   { word: "Cloudy", icon: "\u2601\uFE0F", codes: [1, 2, 3] },
   { word: "Fog", icon: "\u{1F32B}\uFE0F", codes: [45, 48] },
   { word: "Rain", icon: "\u{1F327}\uFE0F", codes: [51, 53, 55, 56, 57, 61, 63, 65, 66, 67] },
-  { word: "Snow", icon: "\u2744\uFE0F", codes: [71, 73, 75, 77] },
+  { word: "Snow", icon: "\u2744\uFE0F", codes: [71, 73, 75, 77, 85, 86] },
   { word: "Showers", icon: "\u{1F326}\uFE0F", codes: [80, 81, 82] },
   { word: "Storm", icon: "\u26C8\uFE0F", codes: [95, 96, 99] },
 ];
