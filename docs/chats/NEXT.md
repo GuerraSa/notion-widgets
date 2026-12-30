@@ -1,10 +1,10 @@
 # Start here
 
-Last updated: 2026-12-29. **Where we are:** Pomodoro now follows the clock, preserves partial seconds on pause and shows "Done!" on the first tick at or after the deadline. The date widget checks for midnight every minute.
+Last updated: 2026-12-30. **Where we are:** Pomodoro follows the clock and preserves partial seconds on pause. Start after "Done!" begins a fresh session. The date widget checks for midnight every minute.
 
 **Next:**
 
-1. After the date and timer fixes land, let Start begin a new Pomodoro after "Done!".
+1. Show snow showers as snow in the weather widget (codes 85 and 86).
 
 How we got here, newest first: `docs/chats/history.md`, and each chat's report in `docs/chats/`.
 
